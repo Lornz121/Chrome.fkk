@@ -15,16 +15,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
       - name: Build APK
         run: |
-          pwd
-          ls -la
           cd CART3R_LIM_ANDROID_PROJECT_FIXED/CART3R_LIM_Kotlin
-          pwd
-          ls -la
-          ls -la app
-          cat settings.gradle || cat settings.gradle.kts
-          cat build.gradle || cat build.gradle.kts
           gradle --no-daemon :app:assembleDebug
+          find . -name "*.apk" -ls
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: "[STRIPPED 79 bytes]*.apk"
+          path: "**/*.apk"
